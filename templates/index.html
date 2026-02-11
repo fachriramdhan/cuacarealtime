@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Bekasi Real-time Weather Monitor</title>
+    <style>
+      body {
+        background: #0b1120;
+        color: white;
+        font-family: "Inter", sans-serif;
+        margin: 0;
+        padding: 10px;
+        overflow: hidden;
+        height: 100vh;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        grid-template-rows: repeat(3, 1fr);
+        gap: 10px;
+        height: 92vh;
+      }
+
+      .card {
+        background: #1e293b;
+        border: 1px solid #334155;
+        border-radius: 12px;
+        padding: 10px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .title {
+        font-size: 0.8rem;
+        color: #38bdf8;
+        font-weight: 800;
+        text-align: center;
+        margin-bottom: 5px;
+      }
+      .temp-big {
+        font-size: 2rem;
+        font-weight: 700;
+        text-align: center;
+      }
+      .desc {
+        font-size: 0.75rem;
+        color: #94a3b8;
+        text-align: center;
+        margin-bottom: 8px;
+      }
+
+      .timeline {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 4px;
+        padding-top: 8px;
+        border-top: 1px solid #334155;
+      }
+      .time-slot {
+        text-align: center;
+        background: #0f172a;
+        padding: 4px;
+        border-radius: 6px;
+        border: 1px solid #1e293b;
+      }
+      .t-jam {
+        font-size: 0.6rem;
+        color: #64748b;
+      }
+      .t-icon {
+        font-size: 0.8rem;
+        margin: 2px 0;
+      }
+      .t-temp {
+        font-size: 0.65rem;
+        font-weight: bold;
+      }
+
+      h2 {
+        text-align: center;
+        font-size: 1.1rem;
+        margin: 5px 0 10px 0;
+        letter-spacing: 1px;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>REAL-TIME WEATHER MONITORING BEKASI</h2>
+    <div class="grid" id="grid">
+      {% for d in daerahs %}
+      <div class="card" id="card-{{ loop.index0 }}">
+        <div>
+          <div class="title">📍 {{ d.nama }}</div>
+          <div class="temp-big">{{ d.suhu }}</div>
+          <div class="desc">
+            {{ d.icon }} {{ d.kondisi_teks }} | Hum: {{ d.kelembapan }}
+          </div>
+        </div>
+
+        <div class="timeline">
+          {% for t in d.timeline %}
+          <div class="time-slot">
+            <div class="t-jam">{{ t.jam }}</div>
+            <div class="t-icon">{{ t.icon }}</div>
+            <div class="t-temp">{{ t.temp }}</div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <script>
+      function update() {
+        fetch("/api/status")
+          .then((res) => res.json())
+          .then((data) => {
+            data.forEach((d, i) => {
+              const card = document.getElementById(`card-${i}`);
+              card.querySelector(".temp-big").innerText = d.suhu;
+              card.querySelector(".desc").innerText =
+                `${d.icon} ${d.kondisi_teks} | Hum: ${d.kelembapan}`;
+
+              const slots = card.querySelectorAll(".time-slot");
+              d.timeline.forEach((t, j) => {
+                if (slots[j]) {
+                  slots[j].querySelector(".t-jam").innerText = t.jam;
+                  slots[j].querySelector(".t-icon").innerText = t.icon;
+                  slots[j].querySelector(".t-temp").innerText = t.temp;
+                }
+              });
+            });
+          });
+      }
+      setInterval(update, 3000);
+    </script>
+  </body>
+</html>

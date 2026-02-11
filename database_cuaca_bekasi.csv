@@ -1,0 +1,25 @@
+id_wilayah,entry_id,timestamp,nama,suhu,kelembapan,curah_hujan,kondisi_teks
+BKS-01,BKS-01-1770802450,2026-02-11 16:34:10,Bantargebang,28.9,74,0.1,Gerimis
+BKS-02,BKS-02-1770802450,2026-02-11 16:34:10,Bekasi Barat,29.2,74,0.1,Gerimis
+BKS-03,BKS-03-1770802450,2026-02-11 16:34:10,Bekasi Selatan,29.2,74,0.1,Gerimis
+BKS-04,BKS-04-1770802450,2026-02-11 16:34:10,Bekasi Timur,29.2,74,0.1,Gerimis
+BKS-05,BKS-05-1770802450,2026-02-11 16:34:10,Bekasi Utara,29.3,74,0.1,Gerimis
+BKS-06,BKS-06-1770802450,2026-02-11 16:34:10,Jatiasih,29.1,74,0.1,Gerimis
+BKS-07,BKS-07-1770802450,2026-02-11 16:34:10,Jatisampurna,28.3,76,0.1,Gerimis
+BKS-08,BKS-08-1770802450,2026-02-11 16:34:10,Medansatria,29.3,74,0.1,Gerimis
+BKS-09,BKS-09-1770802450,2026-02-11 16:34:10,Mustikajaya,29.2,74,0.1,Gerimis
+BKS-10,BKS-10-1770802450,2026-02-11 16:34:10,Pondok Gede,28.8,75,0.1,Gerimis
+BKS-11,BKS-11-1770802450,2026-02-11 16:34:10,Pondok Melati,28.7,75,0.1,Gerimis
+BKS-12,BKS-12-1770802450,2026-02-11 16:34:10,Rawalumbu,29.2,74,0.1,Gerimis
+BKS-01,2026-02-11 16:36:37,Bantargebang,28.9,74,0.1,Gerimis
+BKS-02,2026-02-11 16:36:37,Bekasi Barat,29.2,74,0.1,Gerimis
+BKS-03,2026-02-11 16:36:37,Bekasi Selatan,29.2,74,0.1,Gerimis
+BKS-04,2026-02-11 16:36:37,Bekasi Timur,29.2,74,0.1,Gerimis
+BKS-05,2026-02-11 16:36:37,Bekasi Utara,29.3,74,0.1,Gerimis
+BKS-06,2026-02-11 16:36:37,Jatiasih,29.1,74,0.1,Gerimis
+BKS-07,2026-02-11 16:36:37,Jatisampurna,28.3,76,0.1,Gerimis
+BKS-08,2026-02-11 16:36:37,Medansatria,29.3,74,0.1,Gerimis
+BKS-09,2026-02-11 16:36:37,Mustikajaya,29.2,74,0.1,Gerimis
+BKS-10,2026-02-11 16:36:37,Pondok Gede,28.8,75,0.1,Gerimis
+BKS-11,2026-02-11 16:36:37,Pondok Melati,28.7,75,0.1,Gerimis
+BKS-12,2026-02-11 16:36:37,Rawalumbu,29.2,74,0.1,Gerimis
